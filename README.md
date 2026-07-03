@@ -168,12 +168,6 @@ Recommended: [Vercel](https://vercel.com)
 
 ---
 
-## License
-
-MIT — see [LICENSE](LICENSE) if present, or use freely with attribution.
-
----
-
 ## Contact
 
 - **Email:** [thedarshan.dev@gmail.com](mailto:thedarshan.dev@gmail.com)
@@ -181,3 +175,10 @@ MIT — see [LICENSE](LICENSE) if present, or use freely with attribution.
 - **X:** [@thedarshan_dev](https://x.com/thedarshan_dev)
 - **LinkedIn:** [Darshan Kushalkar](https://www.linkedin.com/in/darshan-kushalkar-2919aa234/)
 - **Medium:** [@darshan.kushal321](https://medium.com/@darshan.kushal321)
+
+## License
+MIT — see [LICENSE](LICENSE) if present, or use freely with attribution.
+
+---
+
+
