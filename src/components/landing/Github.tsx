@@ -33,21 +33,33 @@ type ContributionItem = {
   level: 0 | 1 | 2 | 3 | 4;
 };
 
-type GitHubContributionResponse = {
+type ApiContribution = {
   date: string;
-  contributionCount: number;
-  contributionLevel:
-    | 'NONE'
-    | 'FIRST_QUARTILE'
-    | 'SECOND_QUARTILE'
-    | 'THIRD_QUARTILE'
-    | 'FOURTH_QUARTILE';
+  count: number;
+  level: number;
+};
+
+type ApiResponse = {
+  total?: Record<string, number> | number;
+  contributions?: ApiContribution[];
 };
 
 function filterLastYear(contributions: ContributionItem[]): ContributionItem[] {
   const oneYearAgo = new Date();
   oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-  return contributions.filter((item) => new Date(item.date) >= oneYearAgo);
+  oneYearAgo.setHours(0, 0, 0, 0);
+
+  return contributions
+    .filter((item) => new Date(`${item.date}T00:00:00`) >= oneYearAgo)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function toLevel(level: number): ContributionItem['level'] {
+  if (level <= 0) return 0;
+  if (level === 1) return 1;
+  if (level === 2) return 2;
+  if (level === 3) return 3;
+  return 4;
 }
 
 function formatContributionLabel(date: string, count: number) {
@@ -83,7 +95,7 @@ function ContributionBlock({
       <TooltipContent
         side="top"
         sideOffset={6}
-        className="animate-in fade-in-0 zoom-in-95 border-0 bg-[#1f2328] px-2.5 py-1.5 text-[11px] font-normal text-white shadow-lg duration-150 [&_[data-slot=tooltip-content]>svg]:fill-[#1f2328]"
+        className="animate-in fade-in-0 zoom-in-95 border-0 bg-[#1f2328] px-2.5 py-1.5 text-[11px] font-normal text-white shadow-lg duration-150"
       >
         {formatContributionLabel(activity.date, activity.count)}
       </TooltipContent>
@@ -96,56 +108,52 @@ export default function Github() {
   const [totalContributions, setTotalContributions] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-  const { theme } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
 
   useEffect(() => {
     async function fetchContributions() {
       try {
         const response = await fetch(
-          `${githubConfig.apiUrl}/${githubConfig.username}.json`,
+          `${githubConfig.apiUrl}/${githubConfig.username}`,
+          { cache: 'no-store' },
         );
-        const data: { contributions?: unknown[] } = await response.json();
 
-        if (data?.contributions && Array.isArray(data.contributions)) {
-          const flattenedContributions = data.contributions.flat();
-          const contributionLevelMap = {
-            NONE: 0,
-            FIRST_QUARTILE: 1,
-            SECOND_QUARTILE: 2,
-            THIRD_QUARTILE: 3,
-            FOURTH_QUARTILE: 4,
-          };
-
-          const validContributions = flattenedContributions
-            .filter(
-              (item: unknown): item is GitHubContributionResponse =>
-                typeof item === 'object' &&
-                item !== null &&
-                'date' in item &&
-                'contributionCount' in item &&
-                'contributionLevel' in item,
-            )
-            .map((item) => ({
-              date: String(item.date),
-              count: Number(item.contributionCount || 0),
-              level: (contributionLevelMap[
-                item.contributionLevel as keyof typeof contributionLevelMap
-              ] || 0) as ContributionItem['level'],
-            }));
-
-          if (validContributions.length > 0) {
-            const total = validContributions.reduce(
-              (sum, item) => sum + item.count,
-              0,
-            );
-            setTotalContributions(total);
-            setContributions(filterLastYear(validContributions));
-          } else {
-            setHasError(true);
-          }
-        } else {
+        if (!response.ok) {
           setHasError(true);
+          return;
         }
+
+        const data: ApiResponse = await response.json();
+
+        if (!data?.contributions || !Array.isArray(data.contributions)) {
+          setHasError(true);
+          return;
+        }
+
+        const validContributions = data.contributions
+          .filter(
+            (item): item is ApiContribution =>
+              typeof item === 'object' &&
+              item !== null &&
+              typeof item.date === 'string' &&
+              typeof item.count === 'number',
+          )
+          .map((item) => ({
+            date: item.date,
+            count: item.count,
+            level: toLevel(Number(item.level) || 0),
+          }));
+
+        if (validContributions.length === 0) {
+          setHasError(true);
+          return;
+        }
+
+        const lastYear = filterLastYear(validContributions);
+        const total = lastYear.reduce((sum, item) => sum + item.count, 0);
+
+        setTotalContributions(total);
+        setContributions(lastYear);
       } catch {
         setHasError(true);
       } finally {
@@ -155,6 +163,8 @@ export default function Github() {
 
     fetchContributions();
   }, []);
+
+  const colorScheme = (resolvedTheme ?? theme) === 'dark' ? 'dark' : 'light';
 
   return (
     <Container className="mt-13">
@@ -180,7 +190,7 @@ export default function Github() {
                 blockSize={11}
                 blockMargin={3}
                 fontSize={12}
-                colorScheme={theme === 'dark' ? 'dark' : 'light'}
+                colorScheme={colorScheme}
                 maxLevel={4}
                 hideTotalCount={false}
                 theme={githubConfig.theme}

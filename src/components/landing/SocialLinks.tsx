@@ -94,7 +94,7 @@ export default function SocialLinks() {
             <TooltipContent
               side="bottom"
               sideOffset={6}
-              className="border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 [&>svg]:hidden"
+              className="border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
             >
               {social.label}
             </TooltipContent>

@@ -7,7 +7,7 @@
 
 export const githubConfig = {
   username: 'DarshanCodes09',
-  apiUrl: 'https://github-contributions-api.deno.dev',
+  apiUrl: 'https://github-contributions-api.jogruber.de/v4',
 
   // Display settings
   title: '',

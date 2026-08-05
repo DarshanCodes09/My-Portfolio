@@ -31,7 +31,7 @@ export const experiences: Experience[] = [
     isCurrent: true,
     company: 'StackKinetix Studio',
     position: 'Founder & Developer',
-    location: 'Remote, Full-Time',
+    location: 'Remote, Part-Time',
     image: '/project/stackkinetix-studio.png',
     description: [
       'Founded and building StackKinetix, delivering AI agents, workflow automation, and modern web apps that help businesses save 20+ hours per week.',
