@@ -1,6 +1,6 @@
-import MongoDB from '@/components/technologies/MongoDB';
 import NextJs from '@/components/technologies/NextJs';
 import NodeJs from '@/components/technologies/NodeJs';
+import Prisma from '@/components/technologies/Prisma';
 import ReactIcon from '@/components/technologies/ReactIcon';
 import TailwindCss from '@/components/technologies/TailwindCss';
 import TypeScript from '@/components/technologies/TypeScript';
@@ -25,21 +25,21 @@ export const projects: Project[] = [
     isWorking: true,
   },
   {
-    title: 'Presently',
+    title: 'ClaimUp',
     description:
-      'A modern attendance platform featuring QR-based check-ins, GPS validation, analytics dashboards, and seamless student–faculty workflows.',
-    image: '/project/presently.png',
-    link: 'https://presently.app',
+      'ClaimUp is a bidding-based platform where startups and products compete for the #1 spotlight. Bid for your position, get discovered, and claim the top spot.',
+    image: '/project/claimup.png',
+    link: 'https://www.claimup.lol/',
     technologies: [
       { name: 'Next.js', icon: <NextJs key="nextjs" /> },
       { name: 'React', icon: <ReactIcon key="react" /> },
       { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
       { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-      { name: 'MongoDB', icon: <MongoDB key="mongodb" /> },
+      { name: 'Prisma', icon: <Prisma key="prisma" /> },
     ],
-    live: 'https://presently.app',
+    live: 'https://www.claimup.lol/',
     details: false,
-    projectDetailsPageSlug: '/projects/presently',
+    projectDetailsPageSlug: '/projects/claimup',
     isWorking: true,
   },
 ];

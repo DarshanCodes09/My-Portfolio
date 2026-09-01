@@ -35,8 +35,8 @@ export const pageMetadata: Record<string, PageMeta> = {
   '/projects': {
     title: `Projects — ${siteConfig.name}`,
     description:
-      'Selected projects including StackKinetix Studio and Presently — AI automation, attendance platforms, and full-stack web apps.',
-    keywords: ['projects', 'portfolio', 'StackKinetix', 'Presently'],
+      'Selected projects including StackKinetix Studio and ClaimUp — AI automation, digital platforms, and full-stack web apps.',
+    keywords: ['projects', 'portfolio', 'StackKinetix', 'ClaimUp'],
     ogImage: siteConfig.ogImage,
     twitterCard: 'summary_large_image',
   },

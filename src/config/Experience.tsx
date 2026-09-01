@@ -3,6 +3,7 @@ import Git from '@/components/technologies/Github';
 import MongoDB from '@/components/technologies/MongoDB';
 import NextJs from '@/components/technologies/NextJs';
 import NodeJs from '@/components/technologies/NodeJs';
+import Prisma from '@/components/technologies/Prisma';
 import ReactIcon from '@/components/technologies/ReactIcon';
 import TailwindCss from '@/components/technologies/TailwindCss';
 import TypeScript from '@/components/technologies/TypeScript';
@@ -88,11 +89,11 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
-    title: 'Presently',
+    title: 'ClaimUp',
     description:
-      'A modern attendance platform featuring QR-based check-ins, GPS validation, analytics dashboards, and seamless student–faculty workflows.',
-    image: '/project/presently.png',
-    live: 'https://presently.app',
+      'ClaimUp is a bidding-based platform where startups and products compete for the #1 spotlight. Bid for your position, get discovered, and claim the top spot.',
+    image: '/project/claimup.png',
+    live: 'https://www.claimup.lol/',
     technologies: [
       { name: 'Next.js', href: 'https://nextjs.org/', icon: <NextJs /> },
       { name: 'React', href: 'https://react.dev/', icon: <ReactIcon /> },
@@ -106,7 +107,7 @@ export const featuredProjects: FeaturedProject[] = [
         href: 'https://typescriptlang.org/',
         icon: <TypeScript />,
       },
-      { name: 'MongoDB', href: 'https://mongodb.com/', icon: <MongoDB /> },
+      { name: 'Prisma', href: 'https://www.prisma.io/', icon: <Prisma /> },
     ],
   },
 ];
