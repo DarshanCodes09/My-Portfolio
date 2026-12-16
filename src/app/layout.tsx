@@ -17,7 +17,6 @@ import './globals.css';
 
 export const metadata = {
   ...getMetadata('/'),
-  title: `${siteConfig.name} | ${siteConfig.title}`,
   description: siteConfig.bio,
 };
 

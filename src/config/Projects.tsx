@@ -1,3 +1,4 @@
+import CSS from '@/components/technologies/CSS';
 import NextJs from '@/components/technologies/NextJs';
 import NodeJs from '@/components/technologies/NodeJs';
 import Prisma from '@/components/technologies/Prisma';
@@ -5,6 +6,30 @@ import ReactIcon from '@/components/technologies/ReactIcon';
 import TailwindCss from '@/components/technologies/TailwindCss';
 import TypeScript from '@/components/technologies/TypeScript';
 import { Project } from '@/types/project';
+
+export const lazyKit = {
+  title: 'lazyKit',
+  description:
+    'A collection of free browser tools for editing PDFs, converting images, and formatting code. Files stay on your device, and no account is required.',
+  image: '/project/lazykit.svg',
+  link: 'https://lazykit.site/',
+  live: 'https://lazykit.site/',
+  technologies: [
+    {
+      name: 'React',
+      href: 'https://react.dev/',
+      icon: <ReactIcon key="react" />,
+    },
+    {
+      name: 'CSS',
+      href: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
+      icon: <CSS key="css" />,
+    },
+  ],
+  details: false,
+  projectDetailsPageSlug: '/projects/lazykit',
+  isWorking: true,
+};
 
 export const projects: Project[] = [
   {
@@ -24,6 +49,7 @@ export const projects: Project[] = [
     projectDetailsPageSlug: '/projects/stackkinetix-studio',
     isWorking: true,
   },
+  lazyKit,
   {
     title: 'ClaimUp',
     description:

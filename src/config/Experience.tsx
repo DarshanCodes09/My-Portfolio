@@ -3,10 +3,11 @@ import Git from '@/components/technologies/Github';
 import MongoDB from '@/components/technologies/MongoDB';
 import NextJs from '@/components/technologies/NextJs';
 import NodeJs from '@/components/technologies/NodeJs';
-import Prisma from '@/components/technologies/Prisma';
 import ReactIcon from '@/components/technologies/ReactIcon';
 import TailwindCss from '@/components/technologies/TailwindCss';
 import TypeScript from '@/components/technologies/TypeScript';
+
+import { lazyKit } from './Projects';
 
 export interface Technology {
   name: string;
@@ -88,26 +89,5 @@ export const featuredProjects: FeaturedProject[] = [
       { name: 'Node.js', href: 'https://nodejs.org/', icon: <NodeJs /> },
     ],
   },
-  {
-    title: 'ClaimUp',
-    description:
-      'ClaimUp is a bidding-based platform where startups and products compete for the #1 spotlight. Bid for your position, get discovered, and claim the top spot.',
-    image: '/project/claimup.png',
-    live: 'https://www.claimup.lol/',
-    technologies: [
-      { name: 'Next.js', href: 'https://nextjs.org/', icon: <NextJs /> },
-      { name: 'React', href: 'https://react.dev/', icon: <ReactIcon /> },
-      {
-        name: 'Tailwind CSS',
-        href: 'https://tailwindcss.com/',
-        icon: <TailwindCss />,
-      },
-      {
-        name: 'TypeScript',
-        href: 'https://typescriptlang.org/',
-        icon: <TypeScript />,
-      },
-      { name: 'Prisma', href: 'https://www.prisma.io/', icon: <Prisma /> },
-    ],
-  },
+  lazyKit,
 ];

@@ -10,7 +10,7 @@ export interface PageMeta {
 
 export const pageMetadata: Record<string, PageMeta> = {
   '/': {
-    title: `${siteConfig.name} — ${siteConfig.title}`,
+    title: 'Building Saas in Public',
     description: `${siteConfig.bio} Explore my projects, experience, and technical work.`,
     keywords: [...siteConfig.keywords, 'projects', 'experience'],
     ogImage: siteConfig.ogImage,
@@ -35,8 +35,8 @@ export const pageMetadata: Record<string, PageMeta> = {
   '/projects': {
     title: `Projects — ${siteConfig.name}`,
     description:
-      'Selected projects including StackKinetix Studio and ClaimUp — AI automation, digital platforms, and full-stack web apps.',
-    keywords: ['projects', 'portfolio', 'StackKinetix', 'ClaimUp'],
+      'Selected projects including StackKinetix Studio, lazyKit, and ClaimUp — AI automation, browser tools, and web apps.',
+    keywords: ['projects', 'portfolio', 'StackKinetix', 'lazyKit', 'ClaimUp'],
     ogImage: siteConfig.ogImage,
     twitterCard: 'summary_large_image',
   },
@@ -106,9 +106,9 @@ export function generateMetadata(pathname: string) {
       images: [
         {
           url: pageMeta.ogImage ?? siteConfig.ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${siteConfig.name} — ${pageMeta.title}`,
+          width: 1734,
+          height: 907,
+          alt: 'Darshan Kushalkar in white lettering over purple halftone clouds',
         },
       ],
     },

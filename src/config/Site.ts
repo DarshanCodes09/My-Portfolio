@@ -7,7 +7,7 @@ export const siteConfig = {
   avatar: '/assets/logo.png',
   bio: 'I build end-to-end web products, paying attention to the small details that make software feel polished and effortless to use. Currently working with TypeScript, React, Next.js, Tailwind CSS.',
   url: process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000',
-  ogImage: '/assets/logo.png',
+  ogImage: '/assets/og-clouds.png',
   roles: [
     'Full-Stack Developer',
     'Curious Builder',
