@@ -10,7 +10,7 @@ export interface PageMeta {
 
 export const pageMetadata: Record<string, PageMeta> = {
   '/': {
-    title: 'Building Saas in Public',
+    title: `${siteConfig.name} | Building Saas in Public`,
     description: `${siteConfig.bio} Explore my projects, experience, and technical work.`,
     keywords: [...siteConfig.keywords, 'projects', 'experience'],
     ogImage: siteConfig.ogImage,
