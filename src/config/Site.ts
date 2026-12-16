@@ -6,7 +6,10 @@ export const siteConfig = {
   pronouns: 'he/him',
   avatar: '/assets/logo.png',
   bio: 'I build end-to-end web products, paying attention to the small details that make software feel polished and effortless to use. Currently working with TypeScript, React, Next.js, Tailwind CSS.',
-  url: process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000',
+  url:
+    process.env.NODE_ENV === 'production'
+      ? 'https://www.thedarshan.space'
+      : (process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000'),
   ogImage: '/assets/og-clouds.png',
   roles: [
     'Full-Stack Developer',
